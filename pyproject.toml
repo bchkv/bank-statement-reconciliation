@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bank-statement-reconciliation"
+version = "0.1.0"
+description = "Reconcile bank exports and report monthly spending"
+requires-python = ">=3.11"
+dependencies = ["psycopg[binary]>=3.2,<4"]
+
+[project.scripts]
+bank-reconcile = "bank_reconciliation.__main__:main"
+
+[tool.setuptools]
+packages = ["bank_reconciliation"]
+
+[tool.setuptools.package-data]
+bank_reconciliation = ["*.sql"]

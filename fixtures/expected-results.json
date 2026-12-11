@@ -1,0 +1,13 @@
+{
+  "november_net_spending_rub": 3350,
+  "by_category_rub": {
+    "Groceries": 3030,
+    "Dining": 0,
+    "Transport": 320
+  },
+  "credit_statement": {
+    "expense_rub": 2260,
+    "income_rub": 3150,
+    "closing_balance_rub": -2110
+  }
+}

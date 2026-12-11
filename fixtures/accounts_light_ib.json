@@ -1,0 +1,22 @@
+[
+  {
+    "id": "demo-debit",
+    "name": "Demo debit account",
+    "accountType": "Current",
+    "currency": {
+      "code": 643,
+      "name": "Russian ruble",
+      "strCode": "RUB"
+    }
+  },
+  {
+    "id": "demo-credit",
+    "name": "Demo credit card",
+    "accountType": "Credit",
+    "currency": {
+      "code": 643,
+      "name": "Russian ruble",
+      "strCode": "RUB"
+    }
+  }
+]

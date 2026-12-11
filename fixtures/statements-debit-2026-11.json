@@ -1,0 +1,38 @@
+[
+  {
+    "id": "demo-debit-statement-1",
+    "account": "demo-debit",
+    "period": {
+      "start": {
+        "milliseconds": 1793480400000
+      },
+      "end": {
+        "milliseconds": 1796072399999
+      }
+    },
+    "periodStartBalance": {
+      "value": 39680,
+      "currency": {
+        "strCode": "RUB"
+      }
+    },
+    "periodEndBalance": {
+      "value": 36220,
+      "currency": {
+        "strCode": "RUB"
+      }
+    },
+    "income": {
+      "value": 0,
+      "currency": {
+        "strCode": "RUB"
+      }
+    },
+    "expense": {
+      "value": 3460,
+      "currency": {
+        "strCode": "RUB"
+      }
+    }
+  }
+]

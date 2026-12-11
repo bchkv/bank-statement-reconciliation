@@ -1,0 +1,87 @@
+[
+  {
+    "id": "demo-row-1",
+    "account": "demo-debit",
+    "operationId": {
+      "value": "demo-op-1",
+      "source": "synthetic"
+    },
+    "authorizationId": "demo-auth-1",
+    "operationTime": {
+      "milliseconds": 1792918800000
+    },
+    "debitingTime": {
+      "milliseconds": 1792929600000
+    },
+    "amount": {
+      "value": 40000,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "accountAmount": {
+      "value": 40000,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "type": "Credit",
+    "status": "OK",
+    "group": "INCOME",
+    "isInner": false,
+    "operationTransferred": false,
+    "category": {
+      "id": "demo-income",
+      "name": "Income"
+    }
+  },
+  {
+    "id": "demo-row-2",
+    "account": "demo-debit",
+    "operationId": {
+      "value": "demo-op-2",
+      "source": "synthetic"
+    },
+    "authorizationId": "demo-auth-2",
+    "operationTime": {
+      "milliseconds": 1793264400000
+    },
+    "debitingTime": {
+      "milliseconds": 1793275200000
+    },
+    "amount": {
+      "value": 320,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "accountAmount": {
+      "value": 320,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "type": "Debit",
+    "status": "OK",
+    "group": "PAY",
+    "isInner": false,
+    "operationTransferred": false,
+    "category": {
+      "id": "demo-groceries",
+      "name": "Groceries"
+    },
+    "merchant": {
+      "id": "demo-merchant-demo-market",
+      "name": "Demo Market",
+      "region": "Demo region"
+    }
+  }
+]
