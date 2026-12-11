@@ -1,0 +1,21 @@
+{
+  "operation_rows": 323,
+  "november_net_spending_rub": 57975,
+  "by_category_rub": {
+    "Dining": 12880,
+    "Groceries": 24940,
+    "Household": 9465,
+    "Subscriptions": 1515,
+    "Transport": 9175
+  },
+  "debit_statement": {
+    "expense_rub": 58665,
+    "income_rub": 52090,
+    "closing_balance_rub": 31375
+  },
+  "credit_statement": {
+    "expense_rub": 3705,
+    "income_rub": 3150,
+    "closing_balance_rub": -3555
+  }
+}

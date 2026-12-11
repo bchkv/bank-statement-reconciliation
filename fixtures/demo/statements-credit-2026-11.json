@@ -1,0 +1,65 @@
+[
+  {
+    "id": "demo-statement-1",
+    "account": "demo-credit",
+    "date": {
+      "milliseconds": 1795294800000
+    },
+    "period": {
+      "start": {
+        "milliseconds": 1792616400000
+      },
+      "end": {
+        "milliseconds": 1795294799999
+      }
+    },
+    "expense": {
+      "value": 3705,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "income": {
+      "value": 3150,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "interest": {
+      "value": 0,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "overdraftFee": {
+      "value": 0,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "periodStartBalance": {
+      "value": -3000,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "periodEndBalance": {
+      "value": -3555,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    }
+  }
+]

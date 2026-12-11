@@ -26,6 +26,8 @@ bank-reconcile reconcile
 
 The report shows **3,350 RUB** in net spending. The debit and credit statements both match. Running `load fixtures` a second time produces the same ledger and report. The integration tests also remove a purchase to show the resulting mismatch and verify that a failed batch rolls back atomically.
 
+For the full-size demo, run `bank-reconcile load fixtures/demo` in place of `bank-reconcile load fixtures`. It includes 323 invented transactions across two accounts and produces **57,975 RUB** in November net spending. Both statements reconcile even though the export also contains a failed operation and a debit without a posting time. The expected report and statement totals are in `fixtures/demo/expected-results.json`.
+
 ```sh
 TEST_DATABASE_URL="$DATABASE_URL" python -m unittest discover -s tests -v
 ```

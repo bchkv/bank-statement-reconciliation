@@ -1,0 +1,46 @@
+[
+  {
+    "id": "demo-debit-statement-1",
+    "account": "demo-debit",
+    "period": {
+      "start": {
+        "milliseconds": 1793480400000
+      },
+      "end": {
+        "milliseconds": 1796072399999
+      }
+    },
+    "periodStartBalance": {
+      "value": 37950,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "periodEndBalance": {
+      "value": 31375,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "income": {
+      "value": 52090,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    },
+    "expense": {
+      "value": 58665,
+      "currency": {
+        "code": 643,
+        "name": "Russian ruble",
+        "strCode": "RUB"
+      }
+    }
+  }
+]

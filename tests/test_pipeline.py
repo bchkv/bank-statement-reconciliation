@@ -54,6 +54,24 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(row["matches"])
         self.assertEqual(row["debit_difference"], Decimal(-1400))
 
+    def test_full_size_demo_matches_expected_results(self):
+        demo = FIXTURES / "demo"
+        exports = read_exports(demo)
+        load(self.connection, exports)
+        expected = json.loads((demo / "expected-results.json").read_text())
+        self.assertEqual(
+            self.connection.execute("SELECT COUNT(*) AS n FROM operations").fetchone()["n"],
+            expected["operation_rows"],
+        )
+        report = monthly_report(self.connection, "2026-11")["currencies"]["RUB"]
+        self.assertEqual(report["net_spending"], expected["november_net_spending_rub"])
+        self.assertEqual(report["categories"], expected["by_category_rub"])
+        self.assertEqual(report["excluded_counts"]["missing_posting_time"], 1)
+        self.assertEqual(report["excluded_counts"]["other_status"], 1)
+        statements = self.connection.execute(RECONCILE).fetchall()
+        self.assertEqual(len(statements), 2)
+        self.assertTrue(all(row["matches"] for row in statements))
+
     def test_failed_import_rolls_back(self):
         accounts, operations, statements = self.exports
         invalid = ("nonexistent-account", *operations[0][1:])
