@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="424" viewBox="0 0 980 424" role="img" aria-labelledby="title description">
+  <title id="title">November 2026 spending and statement checks</title>
+  <desc id="description">Synthetic data. 239 purchases total 58,715 RUB. Two refunds reduce net spending to 57,975 RUB. Groceries 24,940 RUB, Dining 12,880 RUB, Household 9,465 RUB, Transport 9,175 RUB, Subscriptions 1,515 RUB. Both statements match the ledger.</desc>
+  <rect x="1" y="1" width="978" height="422" rx="14" fill="#f9fbfc" stroke="#cedbe0" stroke-width="2"/>
+  <path d="M14 0 H966 Q980 0 980 14 V124 H0 V14 Q0 0 14 0" fill="#132f40"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#193646">
+    <g fill="#e4eef5" font-weight="bold" font-size="15" letter-spacing="1.3">
+      <text x="34" y="35" fill="#96e2cf">NOVEMBER 2026</text>
+      <text x="350" y="35">PURCHASES</text>
+      <text x="563" y="35">REFUNDS</text>
+      <text x="774" y="35">NET SPENDING</text>
+    </g>
+    <text x="34" y="77" font-size="29" font-weight="bold" fill="#fff">Monthly report</text>
+    <text x="34" y="103" font-size="16" fill="#c6d9e3">Synthetic data · RUB</text>
+    <g font-size="37" font-weight="bold" fill="#fff">
+      <text x="350" y="83">58,715</text>
+      <text x="563" y="83">740</text>
+      <text x="774" y="83" fill="#96e2cf">57,975</text>
+    </g>
+    <g font-size="32" fill="#b0cbd9">
+      <text x="503" y="81">−</text>
+      <text x="714" y="81">=</text>
+    </g>
+    <path d="M617 151 V397 M649 268 H946" fill="none" stroke="#cedbe0" stroke-width="1.5"/>
+    <g font-size="15" font-weight="bold" fill="#446170" letter-spacing="1.2">
+      <text x="34" y="166">NET BY CATEGORY</text>
+      <text x="507" y="166" text-anchor="end">RUB</text>
+      <text x="586" y="166" text-anchor="end">SHARE</text>
+      <text x="649" y="166">STATEMENT CHECKS</text>
+    </g>
+    <g transform="translate(0 206)">
+      <text x="34" y="6">Groceries</text>
+      <rect x="174" y="-8" width="247" height="16" rx="4" fill="#e7edf1"/>
+      <rect x="174" y="-8" width="247.00" height="16" rx="4" fill="#006a68"/>
+      <text x="507" y="6" text-anchor="end" font-weight="bold">24,940</text>
+      <text x="586" y="6" text-anchor="end" fill="#486273">43.0%</text>
+    </g>
+    <g transform="translate(0 249)">
+      <text x="34" y="6">Dining</text>
+      <rect x="174" y="-8" width="247" height="16" rx="4" fill="#e7edf1"/>
+      <rect x="174" y="-8" width="127.56" height="16" rx="4" fill="#258a87"/>
+      <text x="507" y="6" text-anchor="end" font-weight="bold">12,880</text>
+      <text x="586" y="6" text-anchor="end" fill="#486273">22.2%</text>
+    </g>
+    <g transform="translate(0 292)">
+      <text x="34" y="6">Household</text>
+      <rect x="174" y="-8" width="247" height="16" rx="4" fill="#e7edf1"/>
+      <rect x="174" y="-8" width="93.74" height="16" rx="4" fill="#258a87"/>
+      <text x="507" y="6" text-anchor="end" font-weight="bold">9,465</text>
+      <text x="586" y="6" text-anchor="end" fill="#486273">16.3%</text>
+    </g>
+    <g transform="translate(0 335)">
+      <text x="34" y="6">Transport</text>
+      <rect x="174" y="-8" width="247" height="16" rx="4" fill="#e7edf1"/>
+      <rect x="174" y="-8" width="90.87" height="16" rx="4" fill="#258a87"/>
+      <text x="507" y="6" text-anchor="end" font-weight="bold">9,175</text>
+      <text x="586" y="6" text-anchor="end" fill="#486273">15.8%</text>
+    </g>
+    <g transform="translate(0 378)">
+      <text x="34" y="6">Subscriptions</text>
+      <rect x="174" y="-8" width="247" height="16" rx="4" fill="#e7edf1"/>
+      <rect x="174" y="-8" width="15.00" height="16" rx="4" fill="#258a87"/>
+      <text x="507" y="6" text-anchor="end" font-weight="bold">1,515</text>
+      <text x="586" y="6" text-anchor="end" fill="#486273">2.6%</text>
+    </g>
+    <g font-size="20" font-weight="bold">
+      <text x="649" y="212">Debit account</text>
+      <text x="649" y="305">Credit card</text>
+    </g>
+    <g font-size="18" font-weight="bold" fill="#006a56" text-anchor="end">
+      <text x="946" y="212">Matched</text>
+      <text x="946" y="305">Matched</text>
+    </g>
+    <g font-size="17" fill="#486273">
+      <text x="649" y="242">1–30 Nov</text>
+      <text x="649" y="335">22 Oct – 21 Nov</text>
+    </g>
+    <rect x="649" y="359" width="297" height="36" rx="7" fill="#ddf3ec"/>
+    <text x="797.5" y="383" text-anchor="middle" fill="#065848" font-weight="bold" font-size="17">Balance difference · 0 RUB</text>
+  </g>
+</svg>

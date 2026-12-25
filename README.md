@@ -1,17 +1,41 @@
 # Bank Statement Reconciliation
 
-A local Python and PostgreSQL pipeline for answering two questions about bank exports.
+A local Python and PostgreSQL CLI that reconciles T-Bank JSON exports against statement totals and reports net spending by category. It keeps both sides of a card repayment in the ledger and excludes them from spending.
 
-1. Does the imported ledger agree with the bank's statement for the same dates?
-2. What was my monthly spending by category, after excluding internal movements and subtracting refunds?
+![November 2026 synthetic example. Purchases of 58,715 RUB less 740 RUB in refunds give 57,975 RUB in net spending. Both statements match.](docs/november-2026.svg)
 
-The demo runs on invented transactions based on the shape of T-Bank exports. It covers a card repayment, a full refund, and a purchase after the credit statement cutoff. PostgreSQL stores the normalized ledger and performs the reconciliations and spending aggregation. The CLI outputs JSON with exact decimal amounts represented as strings.
+In the [full demo](fixtures/demo), groceries and dining account for **37,820 RUB (65.2%)** of net spending. The report counts 239 purchases and subtracts two refunds. It flags a failed payment and a debit with no posting time, and excludes both from spending.
 
-[Credit-card mismatch case study](reconciliation-case-study.md)
+The credit card statement closes on 21 November. The 780 RUB purchase posted on 25 November belongs in the monthly report but falls outside that statement. [See how to investigate a balance mismatch](reconciliation-case-study.md).
+
+<details>
+<summary>Check the numbers against the 323 synthetic transactions</summary>
+
+The export starts on 22 October to cover the full credit card statement. Of the 323 rows, 249 fall in November. The spending report uses the calendar month. Reconciliation checks each account against its own statement window.
+
+| Category | Net spending (RUB) | Share |
+| --- | ---: | ---: |
+| Groceries | 24,940 | 43.0% |
+| Dining | 12,880 | 22.2% |
+| Household | 9,465 | 16.3% |
+| Transport | 9,175 | 15.8% |
+| Subscriptions | 1,515 | 2.6% |
+| **Total** | **57,975** | **100%** |
+
+Shares are rounded to one decimal place.
+
+| Statement | Opening (RUB) | Credits | Debits | Computed close | Statement close |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Debit · 1–30 Nov | 37,950 | 52,090 | 58,665 | 31,375 | 31,375 |
+| Credit · 22 Oct – 21 Nov | −3,000 | 3,150 | 3,705 | −3,555 | −3,555 |
+
+[Expected results](fixtures/demo/expected-results.json) · [SQL queries](bank_reconciliation/store.py) · [Integration tests](tests/test_pipeline.py)
+
+</details>
 
 ## Run the demo
 
-Requires Python 3.11+ and PostgreSQL. With Docker Compose, run these commands from this directory. You can also use an existing empty PostgreSQL database by setting its connection string in `DATABASE_URL`.
+Requires Python 3.11+ and PostgreSQL. Start with an empty demo database. With Docker Compose, run these commands from this directory. You can also use an existing empty PostgreSQL database by setting its connection string in `DATABASE_URL`.
 
 ```sh
 docker compose up -d --wait
@@ -19,14 +43,18 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 export DATABASE_URL=postgresql://bank_demo:local-demo@127.0.0.1:55432/bank_demo
-bank-reconcile load fixtures
+bank-reconcile load fixtures/demo
 bank-reconcile report 2026-11
 bank-reconcile reconcile
 ```
 
-The report shows **3,350 RUB** in net spending. The debit and credit statements both match. Running `load fixtures` a second time produces the same ledger and report. The integration tests also remove a purchase to show the resulting mismatch and verify that a failed batch rolls back atomically.
+The full demo returns **57,975 RUB** in net spending. Both statements reconcile. The CLI writes monetary values as decimal strings in JSON. Repeating the import leaves the ledger and the report unchanged.
 
-For the full-size demo, run `bank-reconcile load fixtures/demo` in place of `bank-reconcile load fixtures`. It includes 323 invented transactions across two accounts and produces **57,975 RUB** in November net spending. Both statements reconcile even though the export also contains a failed operation and a debit without a posting time. The expected report and statement totals are in `fixtures/demo/expected-results.json`.
+For the smaller **3,350 RUB** example, start with a fresh database and run `bank-reconcile load fixtures` instead. The importer updates rows by ID and keeps other rows already present.
+
+## Run the integration tests
+
+The tests remove a purchase to expose a 1,400 RUB discrepancy and verify that a failed batch rolls back atomically. Each test creates and drops its own schema in the demo database.
 
 ```sh
 TEST_DATABASE_URL="$DATABASE_URL" python -m unittest discover -s tests -v
